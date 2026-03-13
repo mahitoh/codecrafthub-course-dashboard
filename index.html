@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeCraftHub - Learning Management Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            color: #8B5CF6;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .form-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-section h2 {
+            color: #8B5CF6;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #8B5CF6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #8B5CF6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #7C3AED;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-success {
+            background: #F59E0B;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #D97706;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-danger {
+            background: #EF4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #DC2626;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6B7280;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #4B5563;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .courses-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .courses-section h2 {
+            color: #8B5CF6;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e1e5e9;
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .course-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .course-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-not-started {
+            background: #FEE2E2;
+            color: #DC2626;
+        }
+
+        .status-in-progress {
+            background: #FEF3C7;
+            color: #D97706;
+        }
+
+        .status-completed {
+            background: #D1FAE5;
+            color: #059669;
+        }
+
+        .course-description {
+            color: #6B7280;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 0.875rem;
+            color: #6B7280;
+        }
+
+        .course-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .course-actions .btn {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #8B5CF6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .message {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .message.success {
+            background: #D1FAE5;
+            color: #059669;
+            border: 1px solid #A7F3D0;
+        }
+
+        .message.error {
+            background: #FEE2E2;
+            color: #DC2626;
+            border: 1px solid #FECACA;
+        }
+
+        .message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            color: #8B5CF6;
+            font-size: 1.5rem;
+        }
+
+        .close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #8B5CF6;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6B7280;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #9CA3AF;
+        }
+
+        .empty-state p {
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .course-actions {
+                flex-direction: column;
+            }
+
+            .modal-content {
+                margin: 10% auto;
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>CodeCraftHub</h1>
+            <p>Your Learning Management Platform</p>
+        </div>
+
+        <!-- Messages -->
+        <div id="successMessage" class="message success"></div>
+        <div id="errorMessage" class="message error"></div>
+
+        <!-- Add Course Form -->
+        <div class="form-section">
+            <h2>Add New Course</h2>
+            <form id="addCourseForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="courseName">Course Name *</label>
+                        <input type="text" id="courseName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="targetDate">Target Date *</label>
+                        <input type="date" id="targetDate" name="target_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseStatus">Status *</label>
+                        <select id="courseStatus" name="status" required>
+                            <option value="">Select Status</option>
+                            <option value="Not Started">Not Started</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="courseDescription">Description *</label>
+                    <textarea id="courseDescription" name="description" required placeholder="Enter course description..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" id="addCourseBtn">
+                    <span>Add Course</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Courses List -->
+        <div class="courses-section">
+            <h2>Your Courses</h2>
+            <div id="coursesContainer">
+                <div class="loading-spinner" id="loadingSpinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Course Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Course</h3>
+                <span class="close" id="closeModal">&times;</span>
+            </div>
+            <form id="editCourseForm">
+                <input type="hidden" id="editCourseId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editCourseName">Course Name *</label>
+                        <input type="text" id="editCourseName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTargetDate">Target Date *</label>
+                        <input type="date" id="editTargetDate" name="target_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCourseStatus">Status *</label>
+                        <select id="editCourseStatus" name="status" required>
+                            <option value="Not Started">Not Started</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editCourseDescription">Description *</label>
+                    <textarea id="editCourseDescription" name="description" required></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                    <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="updateCourseBtn">
+                        <span>Update Course</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        class LearningManagementSystem {
+            constructor() {
+                this.baseURL = '/api/courses';
+                this.courses = [];
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.loadCourses();
+            }
+
+            bindEvents() {
+                // Add course form
+                document.getElementById('addCourseForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.addCourse();
+                });
+
+                // Edit course form
+                document.getElementById('editCourseForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.updateCourse();
+                });
+
+                // Modal events
+                document.getElementById('closeModal').addEventListener('click', () => {
+                    this.closeModal();
+                });
+
+                document.getElementById('cancelEdit').addEventListener('click', () => {
+                    this.closeModal();
+                });
+
+                // Close modal when clicking outside
+                document.getElementById('editModal').addEventListener('click', (e) => {
+                    if (e.target.id === 'editModal') {
+                        this.closeModal();
+                    }
+                });
+            }
+
+            async makeRequest(url, options = {}) {
+                try {
+                    const response = await fetch(url, {
+                        headers: {
+                            'Content-Type': 'application/json',
+                            ...options.headers
+                        },
+                        ...options
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    return await response.json();
+                } catch (error) {
+                    console.error('API request failed:', error);
+                    throw error;
+                }
+            }
+
+            async loadCourses() {
+                try {
+                    this.showLoading(true);
+                    const response = await this.makeRequest(this.baseURL);
+                    this.courses = response.courses || response;
+                    this.renderCourses();
+                } catch (error) {
+                    this.showError('Failed to load courses. Please try again.');
+                } finally {
+                    this.showLoading(false);
+                }
+            }
+
+            async addCourse() {
+                const form = document.getElementById('addCourseForm');
+                const formData = new FormData(form);
+                const courseData = Object.fromEntries(formData);
+
+                if (!this.validateCourseData(courseData)) {
+                    return;
+                }
+
+                try {
+                    this.setButtonLoading('addCourseBtn', true);
+                    
+                    const response = await this.makeRequest(this.baseURL, {
+                        method: 'POST',
+                        body: JSON.stringify(courseData)
+                    });
+
+                    if (response.success) {
+                        this.courses.unshift(response.course);
+                        this.renderCourses();
+                        form.reset();
+                        this.showSuccess('Course added successfully!');
+                    }
+                } catch (error) {
+                    this.showError('Failed to add course. Please try again.');
+                } finally {
+                    this.setButtonLoading('addCourseBtn', false);
+                }
+            }
+
+            async updateCourse() {
+                const courseId = document.getElementById('editCourseId').value;
+                const form = document.getElementById('editCourseForm');
+                const formData = new FormData(form);
+                const courseData = Object.fromEntries(formData);
+
+                if (!this.validateCourseData(courseData)) {
+                    return;
+                }
+
+                try {
+                    this.setButtonLoading('updateCourseBtn', true);
+                    
+                    const response = await this.makeRequest(`${this.baseURL}/${courseId}`, {
+                        method: 'PUT',
+                        body: JSON.stringify(courseData)
+                    });
+
+                    if (response.success) {
+                        const courseIndex = this.courses.findIndex(c => c.id == courseId);
+                        if (courseIndex !== -1) {
+                            this.courses[courseIndex] = response.course;
+                            this.renderCourses();
+                            this.closeModal();
+                            this.showSuccess('Course updated successfully!');
+                        }
+                    }
+                } catch (error) {
+                    this.showError('Failed to update course. Please try again.');
+                } finally {
+                    this.setButtonLoading('updateCourseBtn', false);
+                }
+            }
+
+            async deleteCourse(courseId) {
+                if (!confirm('Are you sure you want to delete this course?')) {
+                    return;
+                }
+
+                try {
+                    const response = await this.makeRequest(`${this.baseURL}/${courseId}`, {
+                        method: 'DELETE'
+                    });
+
+                    if (response.success) {
+                        this.courses = this.courses.filter(c => c.id !== courseId);
+                        this.renderCourses();
+                        this.showSuccess('Course deleted successfully!');
+                    }
+                } catch (error) {
+                    this.showError('Failed to delete course. Please try again.');
+                }
+            }
+
+            editCourse(courseId) {
+                const course = this.courses.find(c => c.id === courseId);
+                if (!course) return;
+
+                document.getElementById('editCourseId').value = course.id;
+                document.getElementById('editCourseName').value = course.name;
+                document.getElementById('editCourseDescription').value = course.description;
+                document.getElementById('editTargetDate').value = course.target_date;
+                document.getElementById('editCourseStatus').value = course.status;
+
+                document.getElementById('editModal').style.display = 'block';
+            }
+
+            closeModal() {
+                document.getElementById('editModal').style.display = 'none';
+            }
+
+            validateCourseData(data) {
+                if (!data.name || !data.description || !data.target_date || !data.status) {
+                    this.showError('Please fill in all required fields.');
+                    return false;
+                }
+
+                const targetDate = new Date(data.target_date);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                if (targetDate < today) {
+                    this.showError('Target date cannot be in the past.');
+                    return false;
+                }
+
+                return true;
+            }
+
+            renderCourses() {
+                const container = document.getElementById('coursesContainer');
+                
+                if (this.courses.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h3>No courses yet</h3>
+                            <p>Add your first course to get started with your learning journey!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const coursesHTML = this.courses.map(course => `
+                    <div class="course-card">
+                        <div class="course-header">
+                            <div>
+                                <h3 class="course-title">${this.escapeHtml(course.name)}</h3>
+                                <span class="course-status status-${course.status.toLowerCase().replace(' ', '-')}">
+                                    ${course.status}
+                                </span>
+                            </div>
+                        </div>
+                        <p class="course-description">${this.escapeHtml(course.description)}</p>
+                        <div class="course-meta">
+                            <span>Target: ${this.formatDate(course.target_date)}</span>
+                            <span>Created: ${this.formatDate(course.created_at)}</span>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn btn-success" onclick="lms.editCourse(${course.id})">
+                                Edit
+                            </button>
+                            <button class="btn btn-danger" onclick="lms.deleteCourse(${course.id})">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                container.innerHTML = `<div class="courses-grid">${coursesHTML}</div>`;
+            }
+
+            showLoading(show) {
+                const spinner = document.getElementById('loadingSpinner');
+                spinner.style.display = show ? 'block' : 'none';
+            }
+
+            setButtonLoading(buttonId, loading) {
+                const button = document.getElementById(buttonId);
+                const span = button.querySelector('span');
+                
+                if (loading) {
+                    button.disabled = true;
+                    span.innerHTML = '<div class="loading-spinner"></div> Processing...';
+                } else {
+                    button.disabled = false;
+                    span.textContent = buttonId === 'addCourseBtn' ? 'Add Course' : 'Update Course';
+                }
+            }
+
+            showSuccess(message) {
+                this.showMessage('successMessage', message);
+            }
+
+            showError(message) {
+                this.showMessage('errorMessage', message);
+            }
+
+            showMessage(elementId, message) {
+                const element = document.getElementById(elementId);
+                element.textContent = message;
+                element.classList.add('show');
+                
+                setTimeout(() => {
+                    element.classList.remove('show');
+                }, 5000);
+            }
+
+            formatDate(dateString) {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+            }
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+        }
+
+        // Initialize the application
+        const lms = new LearningManagementSystem();
+    </script>
+</body>
+</html>
